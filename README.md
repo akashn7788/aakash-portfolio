@@ -1,16 +1,39 @@
-# React + Vite
+# Aakash Nerkar — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal developer portfolio built with **React 19**, **Vite** and **Tailwind CSS v4**.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install      # install dependencies
+npm run dev      # start the dev server
+npm run build    # production build to dist/
+npm run preview  # preview the production build
+npm run lint     # run ESLint
+```
 
-## React Compiler
+## Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/
+  components/      One component per section + shared pieces
+    SectionHeader  Eyebrow / title / lead used by every section
+    BrandIcons     GitHub & LinkedIn SVG icons
+  data/profile.js  Name, email, social links, resume path, nav links
+  hooks/           useActiveSection (navbar active state)
+  index.css        Design tokens (@theme) and reusable classes
+public/            profile photo, resume.pdf, favicon
+```
 
-## Expanding the ESLint configuration
+## Editing content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Contact details / social links:** `src/data/profile.js`
+- **Project links:** fill `github` / `demo` in `src/components/Projects.jsx`; the buttons appear automatically.
+- **Resume:** replace `public/resume.pdf`.
+
+## Design system
+
+Shared classes live in `src/index.css`: `container-page`, `section`, `eyebrow`,
+`section-title`, `section-lead`, `card`, `card-hover`, `icon-box`, `tag`,
+`bullet-list`, `btn`, `btn-primary`, `btn-secondary`, `btn-sm`, `link-muted`.
+Surfaces use the `page`, `surface` and `card` color tokens.

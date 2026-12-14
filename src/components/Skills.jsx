@@ -1,17 +1,11 @@
-
-import {
-  Code2,
-  Database,
-  Server,
-  Wrench,
-  Network
-} from 'lucide-react'
+import { Code2, Database, Server, Wrench, Network } from 'lucide-react'
+import SectionHeader from './SectionHeader'
 
 const skillGroups = [
   {
     title: 'Programming Languages',
     icon: Code2,
-    skills: ['C#', 'C++', 'JavaScript', 'SQL']
+    skills: ['C#', 'C++', 'JavaScript', 'SQL'],
   },
   {
     title: 'Frameworks & Technologies',
@@ -21,94 +15,65 @@ const skillGroups = [
       'ASP.NET Core Web API',
       '.NET Framework 4.8',
       'Entity Framework Core',
-      'React'
-    ]
+      'React',
+    ],
   },
   {
     title: 'Databases',
     icon: Database,
-    skills: [
-      'SQL Server',
-      'MySQL',
-      'ExtremeDB'
-    ]
+    skills: ['SQL Server', 'MySQL', 'ExtremeDB'],
   },
   {
     title: 'Messaging & Protocols',
     icon: Network,
-    skills: [
-      'MSMQ',
-      'LBM',
-      'TCP'
-    ]
+    skills: ['MSMQ', 'LBM', 'TCP'],
   },
   {
     title: 'Tools & Concepts',
     icon: Wrench,
-    skills: [
-      'Git',
-      'Visual Studio 2022',
-      'REST APIs',
-      'JWT Authentication'
-    ]
-  }
+    skills: ['Git', 'Visual Studio 2022', 'REST APIs', 'JWT Authentication'],
+  },
 ]
 
 const Skills = () => {
   return (
-    <section id="skills" className="bg-[#080b12] px-6 py-24">
-      <div className="mx-auto max-w-7xl">
+    <section id="skills" className="section">
+      <div className="container-page">
+        <SectionHeader
+          eyebrow="My technical expertise"
+          title="Skills &"
+          accent="Technologies."
+        >
+          Technologies and tools I've worked with through professional
+          experience, academic projects and continuous learning.
+        </SectionHeader>
 
-        <div className="mb-12">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-blue-400">
-            My Technical Expertise
-          </p>
-
-          <h2 className="text-4xl font-bold text-white sm:text-5xl">
-            Skills & <span className="text-blue-500">Technologies.</span>
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-8 text-slate-400">
-            Technologies and tools I've worked with through
-            professional experience, academic projects and
-            continuous learning.
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-          {skillGroups.map((group) => {
-            const Icon = group.icon
-
-            return (
-              <div
-                key={group.title}
-                className="rounded-2xl border border-white/10 bg-[#111827] p-7 transition duration-300 hover:-translate-y-1 hover:border-blue-500/40"
-              >
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="rounded-xl bg-blue-500/10 p-3 text-blue-400">
-                    <Icon size={23} />
-                  </div>
-
-                  <h3 className="font-semibold text-white">
-                    {group.title}
-                  </h3>
+        {/* 6-column grid on desktop: 3 cards on the first row, 2 wider cards
+            on the second, so 5 groups fill the width with no empty slot. */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
+          {skillGroups.map(({ title, icon: Icon, skills }, i) => (
+            <article
+              key={title}
+              className={`card card-hover ${
+                i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+              } ${i === skillGroups.length - 1 ? 'sm:col-span-2 lg:col-span-3' : ''}`}
+            >
+              <div className="mb-5 flex items-center gap-3">
+                <div className="icon-box">
+                  <Icon size={22} />
                 </div>
-
-                <div className="flex flex-wrap gap-3">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-300 transition hover:border-blue-500/40 hover:text-blue-400"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+                <h3 className="card-title">{title}</h3>
               </div>
-            )
-          })}
 
+              <ul className="flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <li key={skill} className="tag">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>

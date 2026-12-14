@@ -1,30 +1,44 @@
+import { Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { GitHubIcon, LinkedInIcon } from './BrandIcons'
+import { navLinks, profile } from '../data/profile'
+import useActiveSection from '../hooks/useActiveSection'
 
-import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+const sectionIds = navLinks.map((link) => link.id)
+
+const socialLinks = [
+  { name: 'GitHub', href: profile.github, Icon: GitHubIcon },
+  { name: 'LinkedIn', href: profile.linkedin, Icon: LinkedInIcon },
+]
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false)
+  const active = useActiveSection(sectionIds)
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-  ];
+  const closeMenu = () => setIsOpen(false)
 
-  // Replace with your actual profile URLs
-  const githubUrl = "YOUR_GITHUB_URL";
-  const linkedinUrl = "YOUR_LINKEDIN_URL";
+  // Close the mobile menu on Escape or when resizing up to desktop.
+  useEffect(() => {
+    if (!isOpen) return
 
-  const closeMenu = () => setIsOpen(false);
+    const onKey = (e) => e.key === 'Escape' && setIsOpen(false)
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onResize = (e) => e.matches && setIsOpen(false)
+
+    window.addEventListener('keydown', onKey)
+    desktop.addEventListener('change', onResize)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onResize)
+    }
+  }, [isOpen])
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#080b12]/95 backdrop-blur-xl">
-
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-
+    <nav
+      aria-label="Primary"
+      className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-page/95 backdrop-blur-xl"
+    >
+      <div className="container-page flex h-nav items-center justify-between gap-6">
         {/* Logo */}
         <a
           href="#home"
@@ -34,126 +48,119 @@ const Navbar = () => {
           Aakash<span className="text-blue-500">.</span>
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 md:flex">
-          {navLinks.map((link) => (
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const isActive = active === link.id
+            return (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-white/5 text-white'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {link.name}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+
+        {/* Desktop actions */}
+        <div className="hidden items-center gap-2 lg:flex">
+          {socialLinks.map(({ name, href, Icon }) => (
             <a
-              key={link.name}
-              href={link.href}
-              className="text-sm text-slate-400 transition hover:text-blue-400"
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={name}
+              title={name}
+              className="flex size-9 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-white/5 hover:text-white"
             >
-              {link.name}
+              <Icon size={18} />
             </a>
           ))}
-        </div>
-
-        {/* Desktop Social Links */}
-        <div className="hidden items-center gap-4 md:flex">
-
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-slate-400 transition hover:text-white"
-          >
-            GitHub
-          </a>
-
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-slate-400 transition hover:text-white"
-          >
-            LinkedIn
-          </a>
-
-          <a
-            href="#contact"
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500"
-          >
+          <a href="#contact" className="btn btn-primary btn-sm ml-2">
             Let's Talk
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile toggle */}
         <button
           type="button"
-          className="rounded-lg p-2 text-white transition hover:bg-slate-800 md:hidden"
+          className="-mr-2 flex size-10 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/5 lg:hidden"
           onClick={() => setIsOpen((prev) => !prev)}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-
       </div>
 
-      {/* Mobile Navigation */}
+      {/* Mobile menu */}
       <div
         id="mobile-navigation"
-        className={`overflow-hidden border-t border-white/10 bg-[#080b12] transition-all duration-300 md:hidden ${
-          isOpen
-            ? "max-h-[500px] opacity-100"
-            : "max-h-0 border-transparent opacity-0"
+        className={`grid transition-[grid-template-rows,opacity] duration-300 lg:hidden ${
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
         }`}
-        aria-hidden={!isOpen}
         inert={!isOpen}
       >
-        <div className="flex flex-col gap-5 px-6 py-6">
+        <div className="overflow-hidden">
+          <div className="container-page border-t border-white/10 py-4">
+            <ul className="flex flex-col">
+              {navLinks.map((link) => {
+                const isActive = active === link.id
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      onClick={closeMenu}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`block rounded-md px-3 py-2.5 text-base font-medium transition-colors ${
+                        isActive
+                          ? 'bg-white/5 text-white'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {link.name}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
 
-          {/* Mobile Nav Links */}
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={closeMenu}
-              className="text-base text-slate-300 transition hover:text-blue-400"
-            >
-              {link.name}
-            </a>
-          ))}
-
-          {/* Mobile Social Links */}
-          <div className="flex gap-6 border-t border-white/10 pt-5">
-
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
-            >
-              GitHub
-              <ArrowUpRight size={14} />
-            </a>
-
-            <a
-              href={linkedinUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
-            >
-              LinkedIn
-              <ArrowUpRight size={14} />
-            </a>
-
+            <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-4">
+              {socialLinks.map(({ name, href, Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-muted rounded-md px-3 py-2"
+                >
+                  <Icon size={16} />
+                  {name}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={closeMenu}
+                className="btn btn-primary btn-sm ml-auto"
+              >
+                Let's Talk
+              </a>
+            </div>
           </div>
-
-          {/* Mobile CTA */}
-          <a
-            href="#contact"
-            onClick={closeMenu}
-            className="rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-blue-500"
-          >
-            Let's Talk
-          </a>
-
         </div>
       </div>
-
     </nav>
-  );
-};
+  )
+}
 
-export default Navbar;
+export default Navbar

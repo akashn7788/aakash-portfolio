@@ -1,12 +1,5 @@
-
-import {
-  BriefcaseBusiness,
-  Database,
-  Code2,
-  Network,
-  Server,
-  CalendarDays
-} from 'lucide-react'
+import { Database, Code2, CalendarDays, MapPin } from 'lucide-react'
+import SectionHeader from './SectionHeader'
 
 const experiences = [
   {
@@ -25,16 +18,16 @@ const experiences = [
       'MSMQ',
       'SQL Server',
       'LBM',
-      'TCP'
+      'TCP',
     ],
     highlights: [
       'Working with an in-memory database component built around ExtremeDB.',
       'Understanding and working with C# and C++ integration through wrapper components.',
       'Working with MSMQ-based recovery file processing and message handling.',
       'Exploring static and real-time market data workflows and database procedures.',
-      'Performing debugging, component-level testing and issue analysis.'
+      'Performing debugging, component-level testing and issue analysis.',
     ],
-    icon: Database
+    icon: Database,
   },
   {
     company: 'Bilateral Solutions Pvt. Ltd.',
@@ -44,134 +37,99 @@ const experiences = [
     current: false,
     description:
       'Worked as a Python Developer Intern, gaining practical exposure to Python web development and deployment.',
-    technologies: [
-      'Python',
-      'Django',
-      'Nginx'
-    ],
+    technologies: ['Python', 'Django', 'Nginx'],
     highlights: [
       'Worked with Python and Django application development.',
       'Gained experience in debugging and application maintenance.',
-      'Gained exposure to application deployment using Nginx.'
+      'Gained exposure to application deployment using Nginx.',
     ],
-    icon: Code2
-  }
+    icon: Code2,
+  },
 ]
 
 const Experience = () => {
   return (
-    <section id="experience" className="bg-[#0b101a] px-6 py-24">
-      <div className="mx-auto max-w-7xl">
+    <section id="experience" className="section bg-surface">
+      <div className="container-page">
+        <SectionHeader
+          eyebrow="Career journey"
+          title="Professional"
+          accent="Experience."
+        >
+          My professional journey, technical exposure and experience in building
+          and understanding software systems.
+        </SectionHeader>
 
-        <div className="mb-16">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-blue-400">
-            Career Journey
-          </p>
-
-          <h2 className="text-4xl font-bold text-white sm:text-5xl">
-            Professional <span className="text-blue-500">Experience.</span>
-          </h2>
-
-          <p className="mt-5 max-w-2xl leading-8 text-slate-400">
-            My professional journey, technical exposure and
-            experience in building and understanding software systems.
-          </p>
-        </div>
-
-        <div className="relative ml-3 space-y-10 border-l border-blue-500/30 pl-8 md:pl-12">
-
-          {experiences.map((experience) => {
-            const Icon = experience.icon
+        <ol className="relative ml-1.5 space-y-8 border-l border-blue-500/25 sm:ml-2">
+          {experiences.map((exp) => {
+            const Icon = exp.icon
 
             return (
-              <article
-                key={experience.company}
-                className="relative rounded-2xl border border-white/10 bg-[#111827] p-6 transition duration-300 hover:border-blue-500/40 md:p-8"
-              >
+              <li key={exp.company} className="relative pl-6 sm:pl-10">
+                {/* Timeline dot (centred on the 1px line) */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-9 -left-[7.5px] size-3.5 rounded-full border-[3px] border-surface bg-blue-500 ring-1 ring-blue-500/40 sm:top-11"
+                />
 
-                <div className="absolute -left-[43px] top-8 flex h-5 w-5 items-center justify-center rounded-full border-4 border-[#0b101a] bg-blue-500 md:-left-[57px]">
-                  <span className="h-2 w-2 rounded-full bg-white" />
-                </div>
-
-                <div className="flex flex-col justify-between gap-5 md:flex-row">
-
-                  <div className="flex gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                      <Icon size={27} />
+                <article className="card card-hover">
+                  <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                    <div className="flex gap-4">
+                      <div className="icon-box">
+                        <Icon size={22} />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-semibold text-white sm:text-xl">
+                          {exp.company}
+                        </h3>
+                        <p className="card-subtitle mt-1">{exp.role}</p>
+                      </div>
                     </div>
 
-                    <div>
-                      <h3 className="text-xl font-bold text-white md:text-2xl">
-                        {experience.company}
-                      </h3>
-
-                      <p className="mt-1 font-medium text-blue-400">
-                        {experience.role}
-                      </p>
-
-                      <p className="mt-2 text-sm text-slate-500">
-                        {experience.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2 text-sm text-slate-400">
-                    <CalendarDays size={17} />
-                    {experience.duration}
-                  </div>
-
-                </div>
-
-                {experience.current && (
-                  <div className="mt-5">
-                    <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
-                      Currently Working Here
-                    </span>
-                  </div>
-                )}
-
-                <p className="mt-6 leading-7 text-slate-400">
-                  {experience.description}
-                </p>
-
-                <h4 className="mb-4 mt-7 font-semibold text-white">
-                  Key Responsibilities & Exposure
-                </h4>
-
-                <ul className="space-y-3">
-                  {experience.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex gap-3 text-sm leading-6 text-slate-400"
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-7 border-t border-white/10 pt-6">
-                  <h4 className="mb-4 text-sm font-semibold text-white">
-                    Technologies
-                  </h4>
-
-                  <div className="flex flex-wrap gap-2">
-                    {experience.technologies.map((technology) => (
-                      <span
-                        key={technology}
-                        className="rounded-lg border border-blue-500/20 bg-blue-500/5 px-3 py-2 text-xs text-blue-300"
-                      >
-                        {technology}
+                    <div className="flex flex-col gap-1.5 text-sm text-slate-400 md:items-end md:text-right">
+                      <span className="inline-flex items-center gap-2">
+                        <CalendarDays size={15} className="shrink-0" />
+                        {exp.duration}
                       </span>
-                    ))}
+                      <span className="inline-flex items-center gap-2">
+                        <MapPin size={15} className="shrink-0" />
+                        {exp.location}
+                      </span>
+                    </div>
                   </div>
-                </div>
 
-              </article>
+                  {exp.current && (
+                    <span className="mt-4 inline-flex rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
+                      Currently working here
+                    </span>
+                  )}
+
+                  <p className="prose-body mt-5">{exp.description}</p>
+
+                  <h4 className="card-label mt-6">
+                    Key Responsibilities &amp; Exposure
+                  </h4>
+                  <ul className="bullet-list">
+                    {exp.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 border-t border-white/10 pt-6">
+                    <h4 className="card-label">Technologies</h4>
+                    <ul className="flex flex-wrap gap-2">
+                      {exp.technologies.map((tech) => (
+                        <li key={tech} className="tag">
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </li>
             )
           })}
-
-        </div>
+        </ol>
       </div>
     </section>
   )
